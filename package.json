@@ -1,7 +1,7 @@
 {
    "name": "custom_reports",
    "type": "module",
-   "version": "1.1.36+p11700",
+   "version": "1.1.37+p11800",
    "description": "A cool micro service.",
    "main": "app.js",
    "author": "Coding Monkey",
