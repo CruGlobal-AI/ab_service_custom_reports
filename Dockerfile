@@ -27,9 +27,12 @@ LABEL org.opencontainers.image.title="Custom Reports" \
    org.opencontainers.image.description="Microservice for handling incoming AB api requests" \
    org.opencontainers.image.licenses="MIT"
 
-COPY . /app
-
 WORKDIR /app
+
+# Copy only the files npm needs first, so the install layer stays cached
+# until the package files change. The source is copied after the install.
+COPY package.json package-lock.json .npmrc ./
+COPY AppBuilder/package.json AppBuilder/package-lock.json ./AppBuilder/
 
 # Reproducible install; use npm i -f only if npm ci fails (e.g. peer deps)
 RUN npm ci && npm cache clean --force
@@ -39,6 +42,8 @@ WORKDIR /app/AppBuilder
 RUN npm ci && npm cache clean --force
 
 WORKDIR /app
+
+COPY . /app
 
 # Security: run as non-root (base image should provide node user)
 RUN chown -R node:node /app
